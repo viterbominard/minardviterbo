@@ -1,0 +1,746 @@
+{
+  "customer-support": {
+    "nodes": [
+      {
+        "name": "Text Classifier",
+        "type": "textClassifier",
+        "x": 272,
+        "y": 928
+      },
+      {
+        "name": "OpenAI Chat Model",
+        "type": "lmChatOpenAi",
+        "x": 112,
+        "y": 1136
+      },
+      {
+        "name": "No Operation, do nothing",
+        "type": "noOp",
+        "x": 400,
+        "y": 1216
+      },
+      {
+        "name": "AI Agent",
+        "type": "agent",
+        "x": 768,
+        "y": 912
+      },
+      {
+        "name": "OpenAI Chat Model1",
+        "type": "lmChatOpenAi",
+        "x": 768,
+        "y": 1216
+      },
+      {
+        "name": "Pinecone Vector Store",
+        "type": "vectorStorePinecone",
+        "x": 912,
+        "y": 1184
+      },
+      {
+        "name": "Embeddings OpenAI",
+        "type": "embeddingsOpenAi",
+        "x": 912,
+        "y": 1408
+      },
+      {
+        "name": "Reply to a message",
+        "type": "gmail",
+        "x": 1184,
+        "y": 912
+      },
+      {
+        "name": "Gmail Trigger1",
+        "type": "gmailTrigger",
+        "x": -288,
+        "y": 928
+      },
+      {
+        "name": "Edit Fields",
+        "type": "set",
+        "x": -16,
+        "y": 928
+      }
+    ],
+    "edges": [
+      {
+        "from": "Text Classifier",
+        "to": "AI Agent",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Text Classifier",
+        "to": "No Operation, do nothing",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "OpenAI Chat Model",
+        "to": "Text Classifier",
+        "type": "ai_languageModel",
+        "output": 0
+      },
+      {
+        "from": "AI Agent",
+        "to": "Reply to a message",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "OpenAI Chat Model1",
+        "to": "AI Agent",
+        "type": "ai_languageModel",
+        "output": 0
+      },
+      {
+        "from": "Pinecone Vector Store",
+        "to": "AI Agent",
+        "type": "ai_tool",
+        "output": 0
+      },
+      {
+        "from": "Embeddings OpenAI",
+        "to": "Pinecone Vector Store",
+        "type": "ai_embedding",
+        "output": 0
+      },
+      {
+        "from": "Gmail Trigger1",
+        "to": "Edit Fields",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Edit Fields",
+        "to": "Text Classifier",
+        "type": "main",
+        "output": 0
+      }
+    ]
+  },
+  "lead-qualification": {
+    "nodes": [
+      {
+        "name": "Email: High Intent Follow-Up",
+        "type": "gmail",
+        "x": 1424,
+        "y": 0
+      },
+      {
+        "name": "Email: Medium Intent Follow-Up",
+        "type": "gmail",
+        "x": 1424,
+        "y": 240
+      },
+      {
+        "name": "Wait: 24 Hour Delay",
+        "type": "wait",
+        "x": 1200,
+        "y": 240
+      },
+      {
+        "name": "Airtable: Save High Lead",
+        "type": "airtable",
+        "x": 1200,
+        "y": 0
+      },
+      {
+        "name": "Airtable: Log Low Lead",
+        "type": "airtable",
+        "x": 976,
+        "y": 464
+      },
+      {
+        "name": "Slack: Alert Sales Team",
+        "type": "slack",
+        "x": 976,
+        "y": 0
+      },
+      {
+        "name": "Switch: Route by Score",
+        "type": "switch",
+        "x": 768,
+        "y": 224
+      },
+      {
+        "name": "Respond: Lead Accepted",
+        "type": "respondToWebhook",
+        "x": 544,
+        "y": 224
+      },
+      {
+        "name": "AI: Score Lead Intent",
+        "type": "openAi",
+        "x": 0,
+        "y": 224
+      },
+      {
+        "name": "Respond: Lead",
+        "type": "respondToWebhook",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "IF: Is",
+        "type": "if",
+        "x": -208,
+        "y": 144
+      },
+      {
+        "name": "Airtable: Check",
+        "type": "airtable",
+        "x": -432,
+        "y": 144
+      },
+      {
+        "name": "Airtable: Save Medium Lead1",
+        "type": "airtable",
+        "x": 976,
+        "y": 240
+      },
+      {
+        "name": "Set: Parse AI Response1",
+        "type": "set",
+        "x": 320,
+        "y": 224
+      },
+      {
+        "name": "Respond: Webhook Error1",
+        "type": "respondToWebhook",
+        "x": -432,
+        "y": 400
+      },
+      {
+        "name": "IF: Validate Email1",
+        "type": "if",
+        "x": -656,
+        "y": 240
+      },
+      {
+        "name": "Set: Format Lead Data1",
+        "type": "set",
+        "x": -880,
+        "y": 240
+      },
+      {
+        "name": "Webhook: Receive Lead1",
+        "type": "webhook",
+        "x": -1088,
+        "y": 240
+      }
+    ],
+    "edges": [
+      {
+        "from": "Wait: 24 Hour Delay",
+        "to": "Email: Medium Intent Follow-Up",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Airtable: Save High Lead",
+        "to": "Email: High Intent Follow-Up",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Slack: Alert Sales Team",
+        "to": "Airtable: Save High Lead",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Switch: Route by Score",
+        "to": "Slack: Alert Sales Team",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Switch: Route by Score",
+        "to": "Airtable: Save Medium Lead1",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Switch: Route by Score",
+        "to": "Airtable: Log Low Lead",
+        "type": "main",
+        "output": 2
+      },
+      {
+        "from": "Respond: Lead Accepted",
+        "to": "Switch: Route by Score",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "AI: Score Lead Intent",
+        "to": "Set: Parse AI Response1",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "IF: Is",
+        "to": "Respond: Lead",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "IF: Is",
+        "to": "AI: Score Lead Intent",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Airtable: Check",
+        "to": "IF: Is",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Airtable: Save Medium Lead1",
+        "to": "Wait: 24 Hour Delay",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Set: Parse AI Response1",
+        "to": "Respond: Lead Accepted",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "IF: Validate Email1",
+        "to": "Airtable: Check",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "IF: Validate Email1",
+        "to": "Respond: Webhook Error1",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Set: Format Lead Data1",
+        "to": "IF: Validate Email1",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Webhook: Receive Lead1",
+        "to": "Set: Format Lead Data1",
+        "type": "main",
+        "output": 0
+      }
+    ]
+  },
+  "client-onboarding": {
+    "nodes": [
+      {
+        "name": "Start onboarding",
+        "type": "manualTrigger",
+        "x": 0,
+        "y": 300
+      },
+      {
+        "name": "Client input",
+        "type": "set",
+        "x": 220,
+        "y": 300
+      },
+      {
+        "name": "Validate onboarding",
+        "type": "set",
+        "x": 440,
+        "y": 300
+      },
+      {
+        "name": "Is onboarding valid?",
+        "type": "if",
+        "x": 660,
+        "y": 300
+      },
+      {
+        "name": "Invalid onboarding result",
+        "type": "set",
+        "x": 880,
+        "y": 580
+      },
+      {
+        "name": "Normalize client profile",
+        "type": "set",
+        "x": 880,
+        "y": 200
+      },
+      {
+        "name": "Create client issue in Jira",
+        "type": "jira",
+        "x": 1100,
+        "y": 200
+      },
+      {
+        "name": "Route by service",
+        "type": "switch",
+        "x": 1320,
+        "y": 200
+      },
+      {
+        "name": "Generate Automation checklist",
+        "type": "set",
+        "x": 1540,
+        "y": -60
+      },
+      {
+        "name": "Generate AI Integration checklist",
+        "type": "set",
+        "x": 1540,
+        "y": 200
+      },
+      {
+        "name": "Generate CRM checklist",
+        "type": "set",
+        "x": 1540,
+        "y": 460
+      },
+      {
+        "name": "Selected checklist",
+        "type": "noOp",
+        "x": 1780,
+        "y": 200
+      },
+      {
+        "name": "Save checklist in Jira",
+        "type": "jira",
+        "x": 2000,
+        "y": 200
+      },
+      {
+        "name": "Create welcome draft in Gmail",
+        "type": "gmail",
+        "x": 2240,
+        "y": 200
+      },
+      {
+        "name": "Request approval in Slack",
+        "type": "slack",
+        "x": 2460,
+        "y": 200
+      },
+      {
+        "name": "Is human approval granted?",
+        "type": "if",
+        "x": 2680,
+        "y": 200
+      },
+      {
+        "name": "Approved onboarding result",
+        "type": "set",
+        "x": 2920,
+        "y": 60
+      },
+      {
+        "name": "Pending approval result",
+        "type": "set",
+        "x": 2920,
+        "y": 380
+      }
+    ],
+    "edges": [
+      {
+        "from": "Start onboarding",
+        "to": "Client input",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Client input",
+        "to": "Validate onboarding",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Validate onboarding",
+        "to": "Is onboarding valid?",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Is onboarding valid?",
+        "to": "Normalize client profile",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Is onboarding valid?",
+        "to": "Invalid onboarding result",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Normalize client profile",
+        "to": "Create client issue in Jira",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Create client issue in Jira",
+        "to": "Route by service",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Route by service",
+        "to": "Generate Automation checklist",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Route by service",
+        "to": "Generate AI Integration checklist",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Route by service",
+        "to": "Generate CRM checklist",
+        "type": "main",
+        "output": 2
+      },
+      {
+        "from": "Generate Automation checklist",
+        "to": "Selected checklist",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Generate AI Integration checklist",
+        "to": "Selected checklist",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Generate CRM checklist",
+        "to": "Selected checklist",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Selected checklist",
+        "to": "Save checklist in Jira",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Create welcome draft in Gmail",
+        "to": "Request approval in Slack",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Request approval in Slack",
+        "to": "Is human approval granted?",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Is human approval granted?",
+        "to": "Approved onboarding result",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Is human approval granted?",
+        "to": "Pending approval result",
+        "type": "main",
+        "output": 1
+      },
+      {
+        "from": "Save checklist in Jira",
+        "to": "Create welcome draft in Gmail",
+        "type": "main",
+        "output": 0
+      }
+    ]
+  },
+  "forum-monitoring": {
+    "nodes": [
+      {
+        "name": "Daily Trigger",
+        "type": "scheduleTrigger",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "name": "Monthly Trigger",
+        "type": "scheduleTrigger",
+        "x": 0,
+        "y": 208
+      },
+      {
+        "name": "Set Daily",
+        "type": "set",
+        "x": 192,
+        "y": 0
+      },
+      {
+        "name": "Set Monthly",
+        "type": "set",
+        "x": 192,
+        "y": 208
+      },
+      {
+        "name": "Parse Threads",
+        "type": "code",
+        "x": 592,
+        "y": 112
+      },
+      {
+        "name": "Calculate SLA",
+        "type": "code",
+        "x": 784,
+        "y": 112
+      },
+      {
+        "name": "Filter Active",
+        "type": "filter",
+        "x": 1184,
+        "y": 0
+      },
+      {
+        "name": "Build Summary",
+        "type": "code",
+        "x": 1392,
+        "y": 0
+      },
+      {
+        "name": "Prepare Emails",
+        "type": "code",
+        "x": 1584,
+        "y": 0
+      },
+      {
+        "name": "Send Gmail",
+        "type": "gmail",
+        "x": 1792,
+        "y": 0
+      },
+      {
+        "name": "Monthly Analytics",
+        "type": "code",
+        "x": 1184,
+        "y": 208
+      },
+      {
+        "name": "Monthly Report",
+        "type": "code",
+        "x": 1392,
+        "y": 208
+      },
+      {
+        "name": "Send Monthly Gmail",
+        "type": "gmail",
+        "x": 1584,
+        "y": 208
+      },
+      {
+        "name": "Scrape Forums",
+        "type": "code",
+        "x": 384,
+        "y": 112
+      },
+      {
+        "name": "Daily or Monthly",
+        "type": "if",
+        "x": 992,
+        "y": 112
+      }
+    ],
+    "edges": [
+      {
+        "from": "Daily Trigger",
+        "to": "Set Daily",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Monthly Trigger",
+        "to": "Set Monthly",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Set Daily",
+        "to": "Scrape Forums",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Set Monthly",
+        "to": "Scrape Forums",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Parse Threads",
+        "to": "Calculate SLA",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Calculate SLA",
+        "to": "Daily or Monthly",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Filter Active",
+        "to": "Build Summary",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Build Summary",
+        "to": "Prepare Emails",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Prepare Emails",
+        "to": "Send Gmail",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Monthly Analytics",
+        "to": "Monthly Report",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Monthly Report",
+        "to": "Send Monthly Gmail",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Scrape Forums",
+        "to": "Parse Threads",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Daily or Monthly",
+        "to": "Filter Active",
+        "type": "main",
+        "output": 0
+      },
+      {
+        "from": "Daily or Monthly",
+        "to": "Monthly Analytics",
+        "type": "main",
+        "output": 1
+      }
+    ]
+  }
+}

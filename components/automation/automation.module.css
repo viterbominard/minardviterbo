@@ -1,0 +1,567 @@
+.scrollHint {
+  display: none;
+  color: var(--color-muted);
+  padding: 10px 18px 0;
+  font-size: 10px;
+}
+@media (max-width: 1023px) {
+  .scrollHint {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+.showcase {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  background: #0b0b0d;
+}
+.sidebar {
+  padding: 28px 0 24px;
+  border-right: 1px solid var(--color-divider);
+  display: flex;
+  flex-direction: column;
+}
+.eyebrow {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: #bdb5cc;
+}
+.sidebar > .eyebrow {
+  padding: 0 22px;
+  margin-bottom: 22px;
+}
+.eyebrow span {
+  color: #77717f;
+}
+.tabs {
+  display: flex;
+  flex-direction: column;
+}
+.tab {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 23px 20px;
+  text-align: left;
+  color: var(--color-muted);
+  border-left: 3px solid transparent;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.tab:hover {
+  color: var(--color-foreground);
+  background: #ffffff04;
+}
+.tab:focus-visible {
+  outline-offset: -5px;
+}
+.selected {
+  background: linear-gradient(90deg, #c4b5fd16, #c4b5fd02);
+  border-left-color: #c4b5fd;
+  color: var(--color-foreground);
+}
+.tabNumber {
+  margin-top: 3px;
+  color: #81788e;
+  font: 10px monospace;
+}
+.selected .tabNumber {
+  color: #c4b5fd;
+}
+.tabTitle {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.tabDescription {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+.tabArrow {
+  margin-left: auto;
+  color: #c4b5fd;
+  opacity: 0;
+}
+.selected .tabArrow {
+  opacity: 1;
+}
+.sidebarNote {
+  margin: auto 22px 0;
+  padding-top: 30px;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #918a9c;
+}
+.sidebarNote span {
+  float: left;
+  font-size: 25px;
+  margin-right: 12px;
+  color: #b6a2df;
+}
+.panel {
+  min-width: 0;
+}
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 26px 0;
+}
+.nodeCount {
+  font: 10px monospace;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.nodeCount span {
+  color: #746780;
+  padding: 0 5px;
+}
+.canvas {
+  position: relative;
+  margin-top: 18px;
+  background-image: radial-gradient(#ffffff16 0.8px, transparent 0.8px), radial-gradient(ellipse at 60% 50%, #9e70d811, transparent 65%);
+  background-size:
+    16px 16px,
+    100% 100%;
+}
+.graphScroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #53475f transparent;
+  padding: 8px 12px 0;
+}
+.diagram {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  font-family: inherit;
+}
+.fullGraph {
+  overflow: auto;
+  max-height: 650px;
+  padding: 16px;
+  background:
+    radial-gradient(#ffffff19 0.8px, transparent 0.8px) 0 0 / 18px 18px,
+    #0b0b0d;
+  scrollbar-width: thin;
+  scrollbar-color: #706080 #17131d;
+}
+.panelFooter {
+  padding: 10px 26px 26px;
+}
+.caption h3 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.caption p {
+  margin-top: 9px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.75;
+  max-width: 550px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.tools span {
+  border: 1px solid #353039;
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #bcb5c6;
+  font: 10px monospace;
+  background: #ffffff03;
+}
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff0e;
+}
+.footerBottom > span {
+  color: #928a9e;
+  font-size: 10px;
+}
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 1px solid #514658;
+  border-radius: 999px;
+  padding: 12px 17px;
+  font-size: 12px;
+  color: #eee6fa;
+  background: #c4b5fd0b;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.caseLink:hover {
+  background: #c4b5fd22;
+  border-color: #b3a1ce;
+}
+.caseLink span {
+  font-size: 17px;
+  color: #c4b5fd;
+}
+.caseHero {
+  max-width: 760px;
+}
+.caseHero h1 {
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+.caseHero > p {
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.back {
+  color: var(--color-secondary);
+  font-size: 14px;
+  width: fit-content;
+}
+.back:hover {
+  color: #c4b5fd;
+}
+.caseColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 36px;
+}
+.caseColumns h2,
+.walkthrough h2,
+.fullWorkflow h2 {
+  font-size: 26px;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.caseColumns p,
+.walkthrough p {
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+.walkthrough ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0;
+  margin-top: 28px;
+}
+.walkthrough li {
+  padding: 25px;
+  border: 1px solid var(--color-divider);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+.walkthrough li > span {
+  color: #c4b5fd;
+  font: 12px monospace;
+}
+.walkthrough h3 {
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 18px 0 12px;
+}
+.fullWorkflow {
+  min-width: 0;
+}
+.fullWorkflow > p {
+  color: var(--color-muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.graphFrame {
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 16px;
+}
+.graphLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px 20px;
+  color: var(--color-muted);
+  font-size: 11px;
+  border-top: 1px solid var(--color-divider);
+}
+.graphLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.graphLegend i {
+  width: 25px;
+  border-top: 1px solid #aaa;
+}
+.graphLegend span:nth-child(2) i {
+  border-top-style: dashed;
+  border-color: #c4b5fd;
+}
+.nodeList {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.nodeList summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: var(--color-secondary);
+}
+.nodeList ul {
+  columns: 2;
+  padding-left: 20px;
+  list-style: disc;
+  line-height: 2.2;
+}
+@media (max-width: 1023px) {
+  .showcase {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .tab {
+    padding: 20px 14px;
+    gap: 9px;
+  }
+  .tabTitle {
+    font-size: 14px;
+  }
+  .tabDescription {
+    font-size: 12px;
+  }
+  .panelHeader {
+    padding: 24px 18px 0;
+  }
+  .panelFooter {
+    padding: 16px 18px 24px;
+  }
+  .walkthrough ol {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 767px) {
+  .showcase {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebar {
+    padding: 20px 0 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .sidebar > .eyebrow {
+    margin-bottom: 15px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .tab {
+    padding: 16px 12px;
+    min-height: 103px;
+    gap: 8px;
+  }
+  .tabTitle {
+    font-size: 14px;
+  }
+  .tabDescription {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .tabArrow {
+    display: none;
+  }
+  .sidebarNote {
+    display: none;
+  }
+  .panelHeader {
+    padding-top: 20px;
+  }
+  .diagram {
+    min-width: 620px;
+  }
+  .graphScroll {
+    padding-bottom: 10px;
+  }
+  .caption h3 {
+    font-size: 21px;
+  }
+  .footerBottom {
+    align-items: flex-end;
+  }
+  .footerBottom > span {
+    max-width: 110px;
+    line-height: 1.6;
+  }
+  .caseColumns {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .nodeList ul {
+    columns: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .caseLink {
+    transition: none;
+  }
+}
+
+.workflowCanvas {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  background: #181818;
+  border-block: 1px solid #ffffff0c;
+}
+.expandedCanvas {
+  height: 620px;
+}
+.canvasViewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  background-image: radial-gradient(#ffffff1c 0.8px, transparent 0.8px);
+}
+.canvasViewport[data-dragging="true"] {
+  cursor: grabbing;
+}
+.canvasViewport:focus-visible {
+  outline: 2px solid #b5a0d8;
+  outline-offset: -3px;
+}
+.workflowDiagram {
+  display: block;
+  max-width: none;
+  flex-shrink: 0;
+  transform-origin: 0 0;
+  font-family: Arial, sans-serif;
+}
+.canvasHint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  color: #999;
+  font-size: 10px;
+  pointer-events: none;
+  background: linear-gradient(#181818, #18181800);
+}
+.canvasHint > span:first-child {
+  letter-spacing: 0.1em;
+  font-family: monospace;
+}
+.canvasToolbar {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid #484848;
+  border-radius: 9px;
+  background: #242424;
+  box-shadow: 0 4px 16px #0005;
+}
+.canvasToolbar button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: #ddd;
+  font-size: 22px;
+  cursor: pointer;
+}
+.canvasToolbar button:hover {
+  background: #ffffff13;
+  color: #fff;
+}
+.canvasToolbar button:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: -2px;
+}
+.canvasToolbar button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.zoomValue {
+  width: 46px;
+  text-align: center;
+  font: 11px monospace;
+  color: #ccc;
+}
+.toolbarDivider {
+  height: 20px;
+  width: 1px;
+  background: #484848;
+  margin-inline: 4px;
+}
+.canvasReadOnly {
+  position: absolute;
+  bottom: 32px;
+  right: 20px;
+  color: #999;
+  font: 10px monospace;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .workflowCanvas {
+    height: 430px;
+  }
+  .expandedCanvas {
+    height: 540px;
+  }
+  .canvasHint {
+    padding: 16px 12px;
+    font-size: 9px;
+  }
+  .canvasToolbar {
+    left: 12px;
+    bottom: 14px;
+  }
+  .canvasReadOnly {
+    right: 12px;
+    bottom: 72px;
+  }
+}
