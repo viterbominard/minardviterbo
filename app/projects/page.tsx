@@ -3,6 +3,7 @@ import PageHeader from "@/components/PageHeader";
 import PageIntro from "@/components/PageIntro";
 import ProjectList from "@/components/ProjectList";
 import { AutomationShowcase } from "@/components/automation/AutomationShowcase";
+import VideoGrid from "@/components/VideoGrid";
 import { animations, projects, videos } from "@/content/site";
 
 export const metadata: Metadata = { title: "Projects" };
@@ -23,25 +24,7 @@ export default function ProjectsPage() {
       <section key={group.id} id={group.id} className="mt-16 scroll-mt-20">
         <h2 className="text-[15px] font-semibold text-ink">{group.title}</h2>
         <p className="mt-1 mb-5 text-muted">{group.text}</p>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {group.items.map((v) => (
-            <li key={v.slug}>
-              {/* muted + playsInline are what let browsers autoplay; the files have no audio track anyway */}
-              <video
-                src={`/videos/${v.slug}.mp4`}
-                poster={`/videos/${v.slug}.jpg`}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label={`${group.title}: ${v.title} (no sound)`}
-                className="aspect-[9/16] w-full rounded-[10px] border border-line bg-chip object-cover"
-              />
-              <p className="mt-2 text-[13px] text-muted">{v.title}</p>
-            </li>
-          ))}
-        </ul>
+        <VideoGrid group={group.title} items={group.items} />
       </section>
       ))}
 

@@ -122,7 +122,7 @@ export const skills = [
   },
 ];
 
-// Short-form edits. Files in /public/videos are 720p web copies with the audio removed.
+// Short-form edits. Files in /public/videos are 720p web copies (with sound; previews play muted).
 export const videos = [
   { slug: "devin", title: "Example 1" },
   { slug: "chatgpt", title: "Example 2" },
@@ -130,7 +130,7 @@ export const videos = [
   { slug: "lukeraw", title: "Example 4" },
 ];
 
-// Animated shorts made with Claude Code. Same treatment: 720p, no audio. A fourth one is still to come.
+// Animated shorts made with Claude Code. Same treatment as above. A fourth one is still to come.
 export const animations = [
   { slug: "sold-winter", title: "Example 1" },
   { slug: "qr-code-scan", title: "Example 2" },
