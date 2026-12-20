@@ -129,3 +129,10 @@ export const videos = [
   { slug: "imangadzhi", title: "Example 3" },
   { slug: "lukeraw", title: "Example 4" },
 ];
+
+// Animated shorts made with Claude Code. Same treatment: 720p, no audio. A fourth one is still to come.
+export const animations = [
+  { slug: "sold-winter", title: "Example 1" },
+  { slug: "qr-code-scan", title: "Example 2" },
+  { slug: "capture-1217", title: "Example 3" },
+];
